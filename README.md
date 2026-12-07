@@ -9,7 +9,7 @@ A terminal for JupyterLite.
 
 ## Requirements
 
-- JupyterLite >= 0.8.0, < 0.9.0
+- JupyterLite >= 0.8.0, < 0.10.0
 
 ## Install
 
