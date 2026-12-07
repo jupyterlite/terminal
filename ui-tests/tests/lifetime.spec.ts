@@ -1,8 +1,19 @@
+import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './options';
 import { runCommand, TERMINAL_SELECTOR } from './utils/misc';
 
-const OPEN_TERMINAL_1 = 'span.jp-RunningSessions-itemLabel:has-text("Terminal 1")';
-const TERMINALS_1 = 'text=terminals/1';
+function openTerminal1(page: Page): Locator {
+  return page
+    .getByRole('region', { name: 'Open Tabs Section' })
+    .getByText('Terminal 1', { exact: true });
+}
+
+// The label is "terminals/1" in JupyterLab < 4.7 and "Terminal 1" in JupyterLab >= 4.7.
+function terminals1(page: Page): Locator {
+  return page
+    .getByRole('region', { name: 'Terminals Section' })
+    .getByText(/^(terminals\/1|Terminal 1)$/);
+}
 
 test.describe('New', () => {
   test('should open via File menu', async ({ page }) => {
@@ -17,8 +28,8 @@ test.describe('New', () => {
     await page.locator(TERMINAL_SELECTOR).waitFor();
     await page.sidebar.openTab('jp-running-sessions');
 
-    await expect(page.locator(OPEN_TERMINAL_1)).toBeVisible();
-    await expect(page.locator(TERMINALS_1)).toBeVisible();
+    await expect(openTerminal1(page)).toBeVisible();
+    await expect(terminals1(page)).toBeVisible();
   });
 
   test('should open via launcher', async ({ page }) => {
@@ -49,8 +60,8 @@ test.describe('Shutdown', () => {
     await page.menu.clickMenuItem('File>Shutdown Terminal');
     await page.waitForTimeout(100);
 
-    await expect(page.locator(OPEN_TERMINAL_1)).toHaveCount(0);
-    await expect(page.locator(TERMINALS_1)).toHaveCount(0);
+    await expect(openTerminal1(page)).toHaveCount(0);
+    await expect(terminals1(page)).toHaveCount(0);
   });
 
   test('should close via exit command in terminal', async ({ page }) => {
@@ -61,7 +72,7 @@ test.describe('Shutdown', () => {
     await page.locator('div.xterm-screen').click(); // sets focus for keyboard input
     await runCommand(page, 'exit');
 
-    await expect(page.locator(OPEN_TERMINAL_1)).toHaveCount(0);
-    await expect(page.locator(TERMINALS_1)).toHaveCount(0);
+    await expect(openTerminal1(page)).toHaveCount(0);
+    await expect(terminals1(page)).toHaveCount(0);
   });
 });
