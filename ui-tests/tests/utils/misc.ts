@@ -8,6 +8,16 @@ export const LONG_WAIT_MS = 300;
 
 export const TERMINAL_SELECTOR = '.jp-Terminal';
 
+/**
+ * Return the snapshot name for the JupyterLite version of the page.
+ * JupyterLite >= 0.9 (JupyterLab >= 4.7) renders the terminal colors differently.
+ */
+export async function snapshotName(page: Page, name: string): Promise<string> {
+  const version: string = await page.evaluate(() => (window as any).jupyterapp.version);
+  const [major, minor] = version.split('.').map(Number);
+  return major > 0 || minor >= 9 ? `${name}-lite-0-9.png` : `${name}.png`;
+}
+
 export async function retrieveAndDeleteFile(page: Page, filename: string): Promise<string[]> {
   const fileItem = page.locator(`.jp-DirListing-item[title^="Name: ${filename}"]`);
   await fileItem.dblclick();

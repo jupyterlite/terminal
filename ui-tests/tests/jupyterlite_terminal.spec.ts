@@ -1,5 +1,5 @@
 import { expect, test } from './options';
-import { LONG_WAIT_MS, runCommand, TERMINAL_SELECTOR, WAIT_MS } from './utils/misc';
+import { LONG_WAIT_MS, runCommand, snapshotName, TERMINAL_SELECTOR, WAIT_MS } from './utils/misc';
 
 test.describe('Terminal', () => {
   test('should emit service worker console message', async ({ page }) => {
@@ -58,7 +58,7 @@ test.describe('Terminal', () => {
     await modified.evaluateAll(els => els.map(el => (el.innerHTML = '')));
 
     const term = page.locator('div.xterm-viewport');
-    expect(await term.screenshot()).toMatchSnapshot('various-commands.png');
+    expect(await term.screenshot()).toMatchSnapshot(await snapshotName(page, 'various-commands'));
   });
 
   test('should support both SharedArrayBuffer and ServiceWorker for stdin', async ({
@@ -77,7 +77,7 @@ test.describe('Terminal', () => {
     await runCommand(page, 'cockle-config stdin');
 
     const term = page.locator('div.xterm-viewport');
-    expect(await term.screenshot()).toMatchSnapshot('both-sab-and-sw.png');
+    expect(await term.screenshot()).toMatchSnapshot(await snapshotName(page, 'both-sab-and-sw'));
   });
 
   test('should support setting ServiceWorker for stdin', async ({ page, supportsSAB }) => {
@@ -91,8 +91,8 @@ test.describe('Terminal', () => {
     await runCommand(page, 'cockle-config stdin sw');
 
     const term = page.locator('div.xterm-viewport');
-    const snapshot = supportsSAB ? 'set-sw-stdin-with-sab.png' : 'set-sw-stdin-no-sab.png';
-    expect(await term.screenshot()).toMatchSnapshot(snapshot);
+    const snapshot = supportsSAB ? 'set-sw-stdin-with-sab' : 'set-sw-stdin-no-sab';
+    expect(await term.screenshot()).toMatchSnapshot(await snapshotName(page, snapshot));
   });
 
   const stdinOptions = ['sab', 'sw'];
@@ -123,7 +123,9 @@ test.describe('Terminal', () => {
 
       const term = page.locator('div.xterm-viewport');
       const extra = stdinOption === 'sw' ? (supportsSAB ? '-with-sab' : '-no-sab') : '';
-      expect(await term.screenshot()).toMatchSnapshot(`stdin-${stdinOption}${extra}.png`);
+      expect(await term.screenshot()).toMatchSnapshot(
+        await snapshotName(page, `stdin-${stdinOption}${extra}`)
+      );
     });
   });
 });
