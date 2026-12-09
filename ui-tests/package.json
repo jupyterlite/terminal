@@ -15,9 +15,9 @@
     "test:update": "jlpm playwright test --update-snapshots"
   },
   "devDependencies": {
-    "@jupyterlab/galata": "^5.6.1",
-    "@playwright/test": "^1.57.0",
-    "concurrently": "^10.0.3",
+    "@jupyterlab/galata": "^5.6.7",
+    "@playwright/test": "^1.65.2",
+    "concurrently": "^10.1.0",
     "cors-anywhere": "^0.4.4",
     "rimraf": "^6.0.1"
   }
