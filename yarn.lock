@@ -2897,9 +2897,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jupyterlite/cockle@npm:^1.10.0":
-  version: 1.10.0
-  resolution: "@jupyterlite/cockle@npm:1.10.0"
+"@jupyterlite/cockle@npm:^1.10.1":
+  version: 1.10.1
+  resolution: "@jupyterlite/cockle@npm:1.10.1"
   dependencies:
     "@lumino/coreutils": ^2.2.0
     "@lumino/disposable": ^2.1.3
@@ -2909,7 +2909,7 @@ __metadata:
     deepmerge-ts: ^7.1.4
     rimraf: ^6.0.1
     zod: ^3.23.8
-  checksum: 18363d0220000e54d554211d2130c85492795f0567d3288365d0220880fe3d9e7747e5652adb19d95cb49e7a76d9bf3e5dea1961daa6cd5347cb3cbea7467367
+  checksum: d9cf931fa3f60f46461ec5583c519aa292064f394d49c45bd133b4be4e6dfdf825f042a73376fdc7cf4dcbc957062da18c39254d98c9fc2c07caa6f4a23eb376
   languageName: node
   linkType: hard
 
@@ -2963,7 +2963,7 @@ __metadata:
     "@jupyterlab/settingregistry": ^4.5.0
     "@jupyterlab/testutils": ^4.6.7
     "@jupyterlite/apputils": ^0.8.0 || ^0.9.0
-    "@jupyterlite/cockle": ^1.10.0
+    "@jupyterlite/cockle": ^1.10.1
     "@jupyterlite/services": ^0.8.0 || ^0.9.0
     "@lumino/coreutils": ^2.2.1
     "@lumino/signaling": ^2.1.4
