@@ -2,6 +2,34 @@
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## 1.9.0
+
+JupyterLite Terminal 1.9.0 upgrades to cockle 1.10.1 bringing significant improvements including support for `SIGWINCH` and `SIGINT` signals, improvements to quoting and escapes, a better default prompt using the `pwd`, new WASM commands `rg` (`ripgrep`) and `jq`, and a pager for JavaScript and External commands. There is experimental support for running JavaScript and WASM commands from the emscripten filesystem; more will follow on this in subsequent releases.
+
+([Full Changelog](https://github.com/jupyterlite/terminal/compare/v1.8.0...3b30d3da2d6fc12a70af281322399e176b49cff5))
+
+### Enhancements made
+
+- Add `rg` command to demo and UI tests [#143](https://github.com/jupyterlite/terminal/pull/143) ([@ianthomas23](https://github.com/ianthomas23))
+
+### Maintenance and upkeep improvements
+
+- Update to cockle 1.10.1 [#148](https://github.com/jupyterlite/terminal/pull/148) ([@ianthomas23](https://github.com/ianthomas23))
+- Update build and test dependencies [#147](https://github.com/jupyterlite/terminal/pull/147) ([@ianthomas23](https://github.com/ianthomas23))
+- Delete .github/workflows/rtd-preview.yml [#145](https://github.com/jupyterlite/terminal/pull/145) ([@jasongrout](https://github.com/jasongrout), [@ianthomas23](https://github.com/ianthomas23))
+- Allow `jupyterlite-core` 0.9.0 [#144](https://github.com/jupyterlite/terminal/pull/144) ([@jtpio](https://github.com/jtpio), [@ianthomas23](https://github.com/ianthomas23))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlite/terminal/graphs/contributors?from=2026-11-20&to=2026-12-10&type=c))
+
+@ianthomas23 ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fterminal+involves%3Aianthomas23+updated%3A2026-11-20..2026-12-10&type=Issues)) | @jasongrout ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fterminal+involves%3Ajasongrout+updated%3A2026-11-20..2026-12-10&type=Issues)) | @jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fterminal+involves%3Ajtpio+updated%3A2026-11-20..2026-12-10&type=Issues))
+
+<!-- <END NEW CHANGELOG ENTRY> -->
+
 ## 1.8.0
 
 JupyterLite Terminal 1.8.0 upgrades to cockle 1.9.1 which brings many improvements including switching to the `emscripten/6x` channel on Emscripten-forge, the addition of new commands `awk` and `find`, sharing the file system between wasm commands, and significant enhancements to command-line handling of redirections, tab completion, variable expansion, handling of Ctrl-C and Ctrl-D, and combining commands with `&&` and `||`.
@@ -31,8 +59,6 @@ See [our definition of contributors](https://github-activity.readthedocs.io/en/l
 ([GitHub contributors page for this release](https://github.com/jupyterlite/terminal/graphs/contributors?from=2026-11-02&to=2026-11-20&type=c))
 
 @ianthomas23 ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fterminal+involves%3Aianthomas23+updated%3A2026-11-02..2026-11-20&type=Issues)) | @jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fterminal+involves%3Ajtpio+updated%3A2026-11-02..2026-11-20&type=Issues))
-
-<!-- <END NEW CHANGELOG ENTRY> -->
 
 ## 1.7.1
 
